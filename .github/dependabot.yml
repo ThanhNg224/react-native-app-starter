@@ -5,10 +5,16 @@ updates:
     schedule:
       interval: weekly
     groups:
-      dependencies:
+      npm-minor-and-patch:
         patterns:
           - '*'
+        update-types:
+          - minor
+          - patch
     ignore:
+      # Maintain the TypeScript 6.0 toolchain until the supported floor changes.
+      - dependency-name: 'typescript'
+        versions: ['>=6.1.0']
       - dependency-name: 'expo'
       - dependency-name: 'expo-*'
       - dependency-name: '@expo/*'
