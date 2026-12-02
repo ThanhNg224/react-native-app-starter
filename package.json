@@ -34,7 +34,7 @@
     "lucide-react-native": "^1.77.0",
     "react": "19.2.3",
     "react-hook-form": "^7.92.0",
-    "react-i18next": "^17.0.16",
+    "react-i18next": "^18.0.3",
     "react-native": "0.86.3",
     "react-native-gesture-handler": "~2.32.0",
     "react-native-keyboard-controller": "1.21.9",
