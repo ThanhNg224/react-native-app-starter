@@ -1,4 +1,13 @@
 const expoPreset = require('jest-expo/jest-preset');
+const expoTransform = expoPreset.transform['\\.[jt]sx?$'];
+const [babelJest, babelOptions] = Array.isArray(expoTransform) ? expoTransform : [expoTransform, {}];
+const nodeTransform = [
+  babelJest,
+  {
+    ...babelOptions,
+    plugins: [...(babelOptions.plugins ?? []), require.resolve('./jest.msw-import-meta.cjs')],
+  },
+];
 
 module.exports = {
   preset: 'jest-expo',
@@ -10,7 +19,7 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
     '\\.css$': '<rootDir>/src/test/style-mock.cjs',
   },
-  transform: { '\\.mjs$': expoPreset.transform['\\.[jt]sx?$'] },
+  transform: { '\\.[jt]sx?$': nodeTransform, '\\.mjs$': nodeTransform },
   transformIgnorePatterns: expoPreset.transformIgnorePatterns.map((pattern) =>
     pattern.replace(
       'standard-navigation',
