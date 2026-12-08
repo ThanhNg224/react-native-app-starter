@@ -1,6 +1,6 @@
 const expoPreset = require('jest-expo/jest-preset');
 const expoTransform = expoPreset.transform['\\.[jt]sx?$'];
-const [babelJest, babelOptions] = Array.isArray(expoTransform) ? expoTransform : [expoTransform, {}];
+const [babelJest, babelOptions = {}] = [expoTransform].flat();
 const nodeTransform = [
   babelJest,
   {
