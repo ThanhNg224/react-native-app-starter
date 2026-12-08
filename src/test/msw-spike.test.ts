@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 import { server } from './server';
 
 test('MSW intercepts the real fetch in jest-expo', async () => {

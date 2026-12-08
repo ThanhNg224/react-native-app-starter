@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 import { z } from 'zod';
 import { apiRequest } from './client';
 import { refreshSession } from './refresh';

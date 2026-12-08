@@ -1,5 +1,5 @@
 import { renderRouter, screen, fireEvent, waitFor } from 'expo-router/testing-library';
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 import { session, useSessionStore } from '@/lib/auth/session';
 import { usePreferencesStore } from '@/lib/preferences/preferences-store';
 import { queryClient } from '@/lib/query-client';
