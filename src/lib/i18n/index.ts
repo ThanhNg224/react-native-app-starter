@@ -21,6 +21,7 @@ void i18n.use(initReactI18next).init({
   ),
   lng: resolveLanguage('system'),
   fallbackLng: 'en',
+  returnEmptyString: true,
   supportedLngs: codes,
   interpolation: { escapeValue: false },
   initAsync: false,
