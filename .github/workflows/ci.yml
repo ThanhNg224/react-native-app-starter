@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
@@ -14,8 +17,11 @@ jobs:
   verify:
     name: Verify (Node 22.13)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '22.13.0'
@@ -26,9 +32,12 @@ jobs:
   android-release:
     name: Android Release Build
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '22.13.0'
@@ -45,9 +54,12 @@ jobs:
   ios-sim:
     name: iOS Simulator Debug
     runs-on: macos-latest
+    timeout-minutes: 45
     if: github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '22.13.0'
