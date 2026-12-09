@@ -10,18 +10,21 @@ A reusable iOS and Android app core architecture built on **Expo SDK 57**, **Rea
 
 ## Quick Start
 
+From the root of a fresh clone, install dependencies and verify the sample:
+
 ```bash
 npm ci
 npm run verify
-npm run start
 ```
 
-Launch on device or emulator:
+Build and launch the development client on a device or emulator:
 
 ```bash
 npm run android # Runs development build on Android (arm64)
 npm run ios     # Runs development build on iOS simulator/device
 ```
+
+For later sessions, `npm run start` starts Metro for a development build that is already installed.
 
 ## Available Scripts
 
@@ -50,6 +53,15 @@ DummyJSON public auth backend is used for demonstration:
 - **Username**: `emilys`
 - **Password**: `emilyspass`
   _(Shown as a hint on the Sign In screen in `__DEV__` mode)._
+
+## What CI checks
+
+The [CI workflow](.github/workflows/ci.yml) runs `npm ci` and `npm run verify` on PRs and pushes to `main`.
+
+- **Android:** arm64 release APK compilation runs for PRs and manual runs.
+- **iOS:** unsigned Debug compilation for the arm64 simulator runs only when triggered manually.
+
+These native jobs check compilation, not app launch or UI behavior.
 
 ## Documentation
 
