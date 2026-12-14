@@ -9,6 +9,8 @@
     "notFound": "Page not found",
     "goHome": "Go home",
     "errorTitle": "Something went wrong",
+    "timeoutTitle": "Request timed out",
+    "networkTitle": "Connection problem",
     "offlineTitle": "You're offline",
     "offlineMessage": "No connection. Showing your saved data.",
     "cancel": "Cancel"
@@ -30,6 +32,7 @@
     "username": "Username",
     "password": "Password",
     "required": "This field is required",
+    "sessionExpired": "Your session expired",
     "invalidCredentials": "Incorrect username or password",
     "demoHint": "Try emilys / emilyspass",
     "welcome": "Welcome back",

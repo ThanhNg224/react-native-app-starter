@@ -70,12 +70,15 @@ export function EmptyState({ title, description }: { title?: string; description
 /** Maps an ApiError to its translated message, with a retry button when given. */
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const { t } = useTranslation();
-  const offline = isApiError(error) && (error.kind === 'network' || error.kind === 'timeout');
+  const networkError = isApiError(error) && error.kind === 'network';
+  const timeout = isApiError(error) && error.kind === 'timeout';
   return (
     <StateView
-      icon={offline ? WifiOff : CircleAlert}
-      variant={offline ? 'default' : 'destructive'}
-      title={t(offline ? 'common.offlineTitle' : 'common.errorTitle')}
+      icon={networkError ? WifiOff : CircleAlert}
+      variant={networkError ? 'default' : 'destructive'}
+      title={t(
+        timeout ? 'common.timeoutTitle' : networkError ? 'common.networkTitle' : 'common.errorTitle'
+      )}
       description={t(errorMessageKey(error))}
       action={
         onRetry ? (

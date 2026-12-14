@@ -5,10 +5,11 @@ import { logger } from '@/lib/logger';
 import { sessionUserSchema, type SessionTokens, type SessionUser } from './auth-contract';
 
 export type SessionStatus = 'loading' | 'signedOut' | 'signedIn';
-export const useSessionStore = create<{ status: SessionStatus; user: SessionUser | null }>(() => ({
-  status: 'loading',
-  user: null,
-}));
+export const useSessionStore = create<{
+  status: SessionStatus;
+  user: SessionUser | null;
+  endReason: 'user' | 'expired' | null;
+}>(() => ({ status: 'loading', user: null, endReason: null }));
 
 let epoch = 0;
 let accessToken: string | null = null;
@@ -46,12 +47,12 @@ export const session = {
         await removeKeys();
         if (start !== epoch) return;
         accessToken = refreshToken = null;
-        useSessionStore.setState({ status: 'signedOut', user: null });
+        useSessionStore.setState({ status: 'signedOut', user: null, endReason: null });
         return;
       }
       accessToken = access || null;
       refreshToken = refresh;
-      useSessionStore.setState({ status: 'signedIn', user });
+      useSessionStore.setState({ status: 'signedIn', user, endReason: null });
     });
   },
   signIn(tokens: SessionTokens, user: SessionUser): Promise<void> {
@@ -66,13 +67,13 @@ export const session = {
       if (start !== epoch) return;
       accessToken = tokens.accessToken;
       refreshToken = tokens.refreshToken;
-      useSessionStore.setState({ status: 'signedIn', user });
+      useSessionStore.setState({ status: 'signedIn', user, endReason: null });
     });
   },
   signOut(reason: 'user' | 'expired'): Promise<void> {
     ++epoch;
     accessToken = refreshToken = null;
-    useSessionStore.setState({ status: 'signedOut', user: null });
+    useSessionStore.setState({ status: 'signedOut', user: null, endReason: reason });
     // Enqueue synchronously, before yielding for cancellation: new sign-ins always follow cleanup.
     return enqueue(async () => {
       await queryClient.cancelQueries();

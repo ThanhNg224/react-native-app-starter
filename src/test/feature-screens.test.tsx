@@ -1,6 +1,8 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { onlineManager } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
+import { ErrorState } from '@/components/state-view';
+import { ApiError } from '@/lib/api/api-error';
 import { SignInScreen } from '@/features/auth';
 import { HomeScreen } from '@/features/home';
 import { router } from 'expo-router';
@@ -40,6 +42,23 @@ test('login 400 displays invalid credentials', async () => {
   await renderScreen(<SignInScreen />);
   await fill();
   expect(await screen.findByText('Incorrect username or password')).toBeOnTheScreen();
+});
+
+test('timeout is not labelled as offline', async () => {
+  const retry = jest.fn();
+  await renderScreen(<ErrorState error={new ApiError('timeout')} onRetry={retry} />);
+  expect(screen.getByText('Request timed out')).toBeOnTheScreen();
+  expect(screen.queryByText("You're offline")).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+  expect(retry).toHaveBeenCalledTimes(1);
+});
+
+test('sign-in explains expired sessions but not regular sign-out', async () => {
+  await session.signOut('expired');
+  await renderScreen(<SignInScreen />);
+  expect(screen.getByText('Your session expired')).toBeOnTheScreen();
+  await act(() => session.signOut('user'));
+  expect(screen.queryByText('Your session expired')).toBeNull();
 });
 
 test('successful login persists tokens and disables submit while pending', async () => {
@@ -123,14 +142,32 @@ test('home network failure displays retry and retry fetches profile', async () =
 describe('offline', () => {
   afterEach(() => act(async () => onlineManager.setOnline(true)));
 
-  test('sign-in while offline fails fast with a network error and re-enables submit', async () => {
+  test('sign-in stays editable offline, never sends credentials, and recovers on reconnect', async () => {
     onlineManager.setOnline(false);
-    server.use(http.post('https://dummyjson.com/auth/login', () => HttpResponse.error()));
+    let attempts = 0;
+    server.use(
+      http.post('https://dummyjson.com/auth/login', () => {
+        attempts++;
+        return HttpResponse.json({ ...tokens, ...user });
+      })
+    );
     await renderScreen(<SignInScreen />);
     expect(screen.getByText("You're offline")).toBeOnTheScreen();
-    await fill();
-    expect(await screen.findByText('Check your connection and try again.')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled();
+    const username = screen.getByLabelText('Username');
+    const password = screen.getByLabelText('Password');
+    await fireEvent.changeText(username, 'emilys');
+    await fireEvent.changeText(password, 'emilyspass');
+    const submit = screen.getByRole('button', { name: 'Sign in' });
+    expect(submit).toBeDisabled();
+    await fireEvent.press(submit);
+    await fireEvent(password, 'submitEditing');
+    expect(attempts).toBe(0);
+    expect(screen.queryByText('Check your connection and try again.')).toBeNull();
+    await act(async () => onlineManager.setOnline(true));
+    expect(submit).toBeEnabled();
+    await fireEvent.press(submit);
+    await waitFor(() => expect(useSessionStore.getState().status).toBe('signedIn'));
+    expect(attempts).toBe(1);
   });
 
   test('home keeps the cached profile while offline and refreshes on reconnect', async () => {

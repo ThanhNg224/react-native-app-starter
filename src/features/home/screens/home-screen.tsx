@@ -21,7 +21,7 @@ export function HomeScreen() {
   const query = useQuery({ ...meQuery(), ...(cached ? { placeholderData: cached } : {}) });
   const user = query.data ?? cached;
   // A paused query is waiting for a connection; it is not loading.
-  const paused = query.fetchStatus === 'paused';
+  const offline = query.fetchStatus === 'paused' || !online;
   const refetch = () => {
     void query.refetch();
   };
@@ -30,7 +30,7 @@ export function HomeScreen() {
     <Screen
       title={t('home.title')}
       refreshControl={<RefreshControl refreshing={query.isRefetching} onRefresh={refetch} />}>
-      {user && (paused || !online) ? (
+      {user && offline ? (
         <Alert icon={WifiOff}>
           <AlertTitle>{t('common.offlineTitle')}</AlertTitle>
           <AlertDescription>{t('common.offlineMessage')}</AlertDescription>
@@ -38,7 +38,7 @@ export function HomeScreen() {
       ) : null}
       {user ? (
         <Profile user={user} />
-      ) : paused ? (
+      ) : offline ? (
         <StateView
           icon={WifiOff}
           title={t('common.offlineTitle')}
@@ -47,7 +47,7 @@ export function HomeScreen() {
       ) : query.isPending ? (
         <ProfileSkeleton />
       ) : null}
-      {query.error && !paused ? <ErrorState error={query.error} onRetry={refetch} /> : null}
+      {query.error && !offline ? <ErrorState error={query.error} onRetry={refetch} /> : null}
     </Screen>
   );
 }

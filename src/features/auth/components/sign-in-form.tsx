@@ -29,10 +29,12 @@ export function SignInFields({
   control,
   pending,
   onSubmit,
+  onFocusPassword,
 }: {
   control: Control<SignInInput>;
   pending: boolean;
   onSubmit: () => void;
+  onFocusPassword: () => void;
 }) {
   const { t } = useTranslation();
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -57,6 +59,8 @@ export function SignInFields({
             textContentType="username"
             placeholder={t('auth.username')}
             returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={onFocusPassword}
           />
         )}
       />
