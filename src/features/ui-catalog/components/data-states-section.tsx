@@ -22,7 +22,7 @@ import { CatalogSection } from './catalog-section';
 
 // Metro resolves a bundled image from the literal require ID.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const catalogAvatar = require('../../../../assets/images/icon.png');
+const catalogAvatar = require('../../../../assets/images/splash-icon.png');
 
 export function DataDisplaySection() {
   const [notifications, setNotifications] = useState(true);
