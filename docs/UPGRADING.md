@@ -30,15 +30,15 @@ Components in `src/components/ui/` were added with
 
 | File                             | Local change                                                                                                                           |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `button.tsx`                     | Sizes 48/40/56/48 pt, `hitSlop` on `sm`, destructive text uses `destructive-foreground`                                                |
-| `input.tsx`                      | 48 pt height                                                                                                                           |
+| `button.tsx`                     | Minimum sizes 48/48/56/48 pt; text can wrap, destructive text uses `destructive-foreground`                                            |
+| `input.tsx`                      | 48 pt minimum, native focus ring and invalid border                                                                                    |
 | `text.tsx`                       | Removed web-document styles (`h1` centering, `h2` border, paragraph margins)                                                           |
 | `select.tsx`                     | 48 pt trigger for both sizes and items, `text-base` items, conditional `hostName` spread                                               |
 | `checkbox.tsx`                   | `hitSlop` around the 16 pt visual control; labelled controls use a 48 pt pressable row                                                 |
 | `switch.tsx`                     | Mobile size (52×32) with `hitSlop`                                                                                                     |
 | `badge.tsx`                      | Destructive text uses `destructive-foreground`                                                                                         |
 | `dialog.tsx`, `alert-dialog.tsx` | 24 pt overlay margin, full-width alert dialog, `variant` on `AlertDialogAction`, conditional `hostName` spread, close button `hitSlop` |
-| `skeleton.tsx`, `textarea.tsx`   | Strict TypeScript fixes; textarea uses `placeholderTextColorClassName`                                                                 |
+| `skeleton.tsx`, `textarea.tsx`   | Skeleton observes reduced motion; Textarea shares Input border, focus and placeholder styling                                          |
 
 `list.tsx` is local (no RNR equivalent).
 

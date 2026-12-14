@@ -105,6 +105,25 @@ test('appearance and language sheets update preferences and translate immediatel
   expect(toast.success).toHaveBeenLastCalledWith('Đã cập nhật ngôn ngữ');
 });
 
+test('the preference sheet can dismiss without applying a change', async () => {
+  const back = jest.spyOn(router, 'back').mockImplementation(() => {});
+  await renderScreen(<LanguageSheet />);
+  await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+  expect(back).toHaveBeenCalledTimes(1);
+  expect(usePreferencesStore.getState().language).toBe('en');
+});
+
+test('profile exposes the full email as selectable text', async () => {
+  const email = 'a.very.long.email.address.for.narrow.displays@example.com';
+  await session.signIn(tokens, { ...user, email });
+  server.use(
+    http.get('https://dummyjson.com/auth/me', () => HttpResponse.json({ ...user, email }))
+  );
+  await renderScreen(<HomeScreen />);
+  expect(screen.getByText(email).props.selectable).toBe(true);
+  expect(screen.getByText(email).props.numberOfLines).toBeUndefined();
+});
+
 test('sign out asks for confirmation before ending the session', async () => {
   await session.signIn(tokens, user);
   await renderScreen(<SettingsScreen />);

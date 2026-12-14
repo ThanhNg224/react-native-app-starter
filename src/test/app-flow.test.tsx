@@ -42,3 +42,20 @@ test('protected routes: sign-in → home → settings → sign-out clears query 
   await waitFor(() => expect(queryClient.getQueryCache().getAll()).toHaveLength(0));
   expect(useSessionStore.getState().status).toBe('signedOut');
 });
+
+test('backend rejects refresh: return to sign-in with an expired-session explanation', async () => {
+  await session.signIn(tokens, user);
+  let refreshes = 0;
+  server.use(
+    http.get('https://dummyjson.com/auth/me', () => new HttpResponse(null, { status: 401 })),
+    http.post('https://dummyjson.com/auth/refresh', () => {
+      refreshes++;
+      return new HttpResponse(null, { status: 401 });
+    })
+  );
+  await renderRouter('src/app', { initialUrl: '/' });
+  expect(await screen.findByText('Your session expired')).toBeOnTheScreen();
+  expect(screen.queryByText('Emily Johnson')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled();
+  expect(refreshes).toBe(1);
+});
