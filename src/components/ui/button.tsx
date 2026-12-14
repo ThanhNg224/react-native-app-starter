@@ -24,7 +24,7 @@ const buttonVariants = cva(
           })
         ),
         outline: cn(
-          'border border-border bg-background shadow-sm shadow-black/5 active:bg-accent dark:border-input dark:bg-input/30 dark:active:bg-input/50',
+          'border border-control-border bg-background shadow-sm shadow-black/5 active:bg-accent dark:bg-input/30 dark:active:bg-input/50',
           Platform.select({
             web: 'hover:bg-accent dark:hover:bg-input/50',
           })
@@ -40,9 +40,12 @@ const buttonVariants = cva(
         link: '',
       },
       size: {
-        default: cn('h-12 px-5 py-2', Platform.select({ web: 'has-[>svg]:px-3' })),
-        sm: cn('h-10 gap-1.5 rounded-md px-4', Platform.select({ web: 'has-[>svg]:px-2.5' })),
-        lg: cn('h-14 rounded-md px-6', Platform.select({ web: 'has-[>svg]:px-4' })),
+        default: cn('min-h-12 px-5 py-2', Platform.select({ web: 'has-[>svg]:px-3' })),
+        sm: cn(
+          'min-h-12 gap-1.5 rounded-md px-4 py-2',
+          Platform.select({ web: 'has-[>svg]:px-2.5' })
+        ),
+        lg: cn('min-h-14 rounded-md px-6 py-2', Platform.select({ web: 'has-[>svg]:px-4' })),
         icon: 'size-12',
       },
     },
@@ -55,7 +58,7 @@ const buttonVariants = cva(
 
 const buttonTextVariants = cva(
   cn(
-    'text-sm font-medium text-foreground',
+    'shrink text-center text-sm font-medium text-foreground',
     Platform.select({ web: 'pointer-events-none transition-colors' })
   ),
   {
@@ -98,8 +101,6 @@ function Button({ className, variant, size, ...props }: ButtonProps) {
       <Pressable
         className={cn(props.disabled && 'opacity-50', buttonVariants({ variant, size }), className)}
         role="button"
-        // The 40pt small button still needs a 48pt touch target.
-        hitSlop={size === 'sm' ? 4 : undefined}
         {...props}
       />
     </TextClassContext.Provider>

@@ -4,7 +4,7 @@ import { TextClassContext } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import * as AlertDialogPrimitive from '@rn-primitives/alert-dialog';
 import * as React from 'react';
-import { Platform, View, type ViewProps } from 'react-native';
+import { Platform, ScrollView, useWindowDimensions, View, type ViewProps } from 'react-native';
 import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
@@ -49,23 +49,30 @@ function AlertDialogOverlay({
 function AlertDialogContent({
   className,
   portalHost,
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
   portalHost?: string;
 }) {
+  const { height } = useWindowDimensions();
   return (
     <AlertDialogPortal {...(portalHost ? { hostName: portalHost } : {})}>
       <AlertDialogOverlay>
         <AlertDialogPrimitive.Content
           className={cn(
-            'z-50 flex w-full flex-col gap-4 rounded-lg border border-border bg-background p-6 shadow-lg shadow-black/5 sm:max-w-lg',
+            'z-50 w-full rounded-lg border border-border bg-background p-6 shadow-lg shadow-black/5 sm:max-w-lg',
             Platform.select({
               web: 'animate-in fade-in-0 zoom-in-95 duration-200 web:max-w-[calc(100%-2rem)]',
             }),
             className
           )}
-          {...props}
-        />
+          {...props}>
+          <ScrollView
+            style={{ flexGrow: 0, maxHeight: height * 0.75 }}
+            contentContainerStyle={{ gap: 16, flexGrow: 1 }}>
+            {children}
+          </ScrollView>
+        </AlertDialogPrimitive.Content>
       </AlertDialogOverlay>
     </AlertDialogPortal>
   );
@@ -82,7 +89,10 @@ function AlertDialogHeader({ className, ...props }: ViewProps) {
 function AlertDialogFooter({ className, ...props }: ViewProps) {
   return (
     <View
-      className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
+      className={cn(
+        'flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end',
+        className
+      )}
       {...props}
     />
   );

@@ -54,7 +54,7 @@ export function Screen({
   const insideTabs = useContext(InsideTabsContext);
   const bottomInset = insideTabs ? 0 : insets.bottom;
   const [footerHeight, setFooterHeight] = useState(0);
-  const contentClass = cn('gap-6 px-4 pt-4', contentClassName);
+  const contentClass = cn('mx-auto w-full max-w-2xl grow gap-6 px-4 pt-4', contentClassName);
   // The footer sits below the scroll view and clears the bottom inset itself.
   const contentBottom = footer ? KEYBOARD_GAP : bottomInset + 32;
   const content = (
@@ -90,7 +90,7 @@ export function Screen({
           offset={{ closed: 0, opened: bottomInset }}
           onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
           <View
-            className="gap-3 bg-background px-4 pt-4"
+            className="mx-auto w-full max-w-2xl gap-3 bg-background px-4 pt-4"
             style={{ paddingBottom: bottomInset + 16 }}>
             {footer}
           </View>

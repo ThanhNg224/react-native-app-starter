@@ -13,6 +13,7 @@
     "networkTitle": "Connection problem",
     "offlineTitle": "You're offline",
     "offlineMessage": "No connection. Showing your saved data.",
+    "close": "Close",
     "cancel": "Cancel"
   },
   "errors": {

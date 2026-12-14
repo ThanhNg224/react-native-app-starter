@@ -13,6 +13,7 @@ export function AppearanceSheet() {
   return (
     <OptionSheet
       title={t('settings.theme')}
+      onClose={() => router.back()}
       options={themeOptions(t)}
       value={theme}
       onSelect={(next) => {
@@ -31,6 +32,7 @@ export function LanguageSheet() {
   return (
     <OptionSheet
       title={t('settings.language')}
+      onClose={() => router.back()}
       options={languageOptions(t)}
       value={language}
       onSelect={(next) => {

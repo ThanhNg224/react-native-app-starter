@@ -107,7 +107,9 @@ export function OverlaysSection() {
             <AlertDialogCancel>
               <Text>Cancel</Text>
             </AlertDialogCancel>
-            <AlertDialogAction variant="destructive">
+            <AlertDialogAction
+              variant="destructive"
+              onPress={() => toast.success('Demo item deleted')}>
               <Text>Delete</Text>
             </AlertDialogAction>
           </AlertDialogFooter>

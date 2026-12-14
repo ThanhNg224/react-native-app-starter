@@ -1,11 +1,12 @@
 import { Stack } from 'expo-router';
 
-// Native sheets sized to their content; their screens must not use flex-1 or Screen.
+// The larger detent and a scrollable first child leave room for large fonts and more locales.
 const sheet = {
-  presentation: 'formSheet',
-  sheetAllowedDetents: 'fitToContents',
+  presentation: 'formSheet' as const,
+  sheetAllowedDetents: [0.5, 1],
+  sheetExpandsWhenScrolledToEdge: true,
   sheetGrabberVisible: true,
-} as const;
+};
 
 export default function AppLayout() {
   return (

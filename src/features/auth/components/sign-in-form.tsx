@@ -9,7 +9,6 @@ import { FormField } from '@/components/form-field';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
 import type { SignInInput } from '../api/auth-api';
 
 export function useSignInForm() {
@@ -48,7 +47,7 @@ export function SignInFields({
           <Input
             {...labelProps}
             ref={field.ref}
-            className={cn(invalid && 'border-destructive')}
+            invalid={invalid}
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
@@ -73,7 +72,8 @@ export function SignInFields({
             <Input
               {...labelProps}
               ref={field.ref}
-              className={cn('pr-12', invalid && 'border-destructive')}
+              className="pr-12"
+              invalid={invalid}
               value={field.value}
               onChangeText={field.onChange}
               onBlur={field.onBlur}

@@ -74,6 +74,7 @@ function ListItem({
 }: ListItemProps) {
   const destructive = variant === 'destructive';
   const showChevron = chevron ?? (Boolean(onPress) && !trailing && !destructive);
+  const details = !onPress && !trailing && Boolean(value);
   const content = (
     <>
       {icon ? (
@@ -82,12 +83,16 @@ function ListItem({
           className={cn('text-muted-foreground', destructive && 'text-destructive')}
         />
       ) : null}
-      <View className="flex-1 gap-0.5">
+      <View className={cn('flex-1 gap-0.5', details && 'min-w-0')}>
         <Text className={cn(destructive && 'text-destructive')}>{title}</Text>
         {subtitle ? <Text className="text-sm text-muted-foreground">{subtitle}</Text> : null}
+        {details ? (
+          <Text selectable className="text-muted-foreground">
+            {value}
+          </Text>
+        ) : null}
       </View>
-      {value ? (
-        // Long values (emails, ids) truncate instead of squeezing the title.
+      {value && !details ? (
         <Text className="max-w-[55%] text-right text-muted-foreground" numberOfLines={1}>
           {value}
         </Text>
