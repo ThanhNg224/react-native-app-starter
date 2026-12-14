@@ -13,6 +13,7 @@
     "networkTitle": "Không thể kết nối",
     "offlineTitle": "Bạn đang ngoại tuyến",
     "offlineMessage": "Không có kết nối. Đang hiển thị dữ liệu đã lưu.",
+    "close": "Đóng",
     "cancel": "Huỷ"
   },
   "errors": {

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { toast } from '@/lib/toast';
 import { Text } from '@/components/ui/text';
 import { CatalogSection } from './catalog-section';
 
@@ -51,18 +52,18 @@ export function ButtonsSection() {
     <CatalogSection title="Buttons">
       <ButtonRow>
         {BUTTON_VARIANTS.map((variant) => (
-          <Button key={variant} variant={variant}>
+          <Button key={variant} variant={variant} onPress={() => toast(variant)}>
             <Text>{variant}</Text>
           </Button>
         ))}
       </ButtonRow>
       <ButtonRow>
         {BUTTON_SIZES.map((size) => (
-          <Button key={size} size={size}>
+          <Button key={size} size={size} onPress={() => toast(size)}>
             <Text>{size}</Text>
           </Button>
         ))}
-        <Button size="icon" accessibilityLabel="Add">
+        <Button size="icon" accessibilityLabel="Add" onPress={() => toast.success('Add activated')}>
           <Icon as={Plus} className="text-primary-foreground" />
         </Button>
       </ButtonRow>

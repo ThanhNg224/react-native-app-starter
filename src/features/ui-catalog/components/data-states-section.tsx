@@ -16,8 +16,13 @@ import { ListItem, ListSection } from '@/components/ui/list';
 import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
+import { toast } from '@/lib/toast';
 import { ApiError } from '@/lib/api/api-error';
 import { CatalogSection } from './catalog-section';
+
+// Metro resolves a bundled image from the literal require ID.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const catalogAvatar = require('../../../../assets/images/icon.png');
 
 export function DataDisplaySection() {
   const [notifications, setNotifications] = useState(true);
@@ -25,7 +30,7 @@ export function DataDisplaySection() {
     <CatalogSection title="Data display">
       <View className="flex-row gap-3">
         <Avatar alt="Avatar with image">
-          <AvatarImage source={{ uri: 'https://i.pravatar.cc/150?img=5' }} />
+          <AvatarImage source={catalogAvatar} />
           <AvatarFallback>
             <Text>AB</Text>
           </AvatarFallback>
@@ -45,13 +50,18 @@ export function DataDisplaySection() {
           <Text>Card content</Text>
         </CardContent>
         <CardFooter>
-          <Button size="sm">
+          <Button size="sm" onPress={() => toast.success('Card action activated')}>
             <Text>Action</Text>
           </Button>
         </CardFooter>
       </Card>
       <ListSection title="List section" footer="List section footer">
-        <ListItem icon={Settings} title="With icon" value="Value" onPress={() => undefined} />
+        <ListItem
+          icon={Settings}
+          title="With icon"
+          value="Value"
+          onPress={() => toast('List row activated')}
+        />
         <ListItem title="With subtitle" subtitle="Supporting text" />
         <ListItem
           icon={Bell}
@@ -65,7 +75,11 @@ export function DataDisplaySection() {
             </View>
           }
         />
-        <ListItem title="Destructive" variant="destructive" onPress={() => undefined} />
+        <ListItem
+          title="Destructive"
+          variant="destructive"
+          onPress={() => toast('Destructive row preview only')}
+        />
       </ListSection>
       <Separator />
     </CatalogSection>
@@ -73,13 +87,26 @@ export function DataDisplaySection() {
 }
 
 export function StatesSection() {
+  const [failed, setFailed] = useState(true);
   return (
     <CatalogSection title="States">
       <StateView icon={Inbox} title="State view" description="Icon, title and description." />
       <Separator />
       <EmptyState />
       <Separator />
-      <ErrorState error={new ApiError('network')} onRetry={() => undefined} />
+      {failed ? (
+        <ErrorState error={new ApiError('network')} onRetry={() => setFailed(false)} />
+      ) : (
+        <StateView
+          title="Recovered"
+          description="The retry succeeded in this local preview."
+          action={
+            <Button variant="outline" onPress={() => setFailed(true)}>
+              <Text>Simulate network error</Text>
+            </Button>
+          }
+        />
+      )}
       <Separator />
       <LoadingState />
     </CatalogSection>

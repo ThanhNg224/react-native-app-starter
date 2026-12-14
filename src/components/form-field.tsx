@@ -14,7 +14,7 @@ type FieldRenderArgs<T extends FieldValues, N extends FieldPath<T>> = {
   field: ControllerRenderProps<T, N>;
   invalid: boolean;
   /** Spread onto the control so screen readers announce the label. */
-  labelProps: { 'aria-labelledby': string; accessibilityLabel: string };
+  labelProps: { 'aria-labelledby': string; accessibilityLabel: string; accessibilityHint?: string };
 };
 
 /** Label, control, description and validation message for one react-hook-form field. */
@@ -42,7 +42,13 @@ export function FormField<T extends FieldValues, N extends FieldPath<T>>({
           {render({
             field,
             invalid: Boolean(error),
-            labelProps: { 'aria-labelledby': labelId, accessibilityLabel: label },
+            labelProps: {
+              'aria-labelledby': labelId,
+              accessibilityLabel: label,
+              ...((error?.message ?? description)
+                ? { accessibilityHint: error?.message ?? description }
+                : {}),
+            },
           })}
           {error?.message ? (
             <Text className="text-sm text-destructive" accessibilityLiveRegion="polite">

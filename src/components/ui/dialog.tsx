@@ -4,7 +4,15 @@ import { cn } from '@/lib/utils';
 import * as DialogPrimitive from '@rn-primitives/dialog';
 import { X } from 'lucide-react-native';
 import * as React from 'react';
-import { Platform, Text, View, type GestureResponderEvent, type ViewProps } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import {
+  Platform,
+  ScrollView,
+  useWindowDimensions,
+  View,
+  type GestureResponderEvent,
+  type ViewProps,
+} from 'react-native';
 import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
 
@@ -70,32 +78,38 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   portalHost?: string;
 }) {
+  const { t } = useTranslation();
+  const { height } = useWindowDimensions();
   return (
     <DialogPortal {...(portalHost ? { hostName: portalHost } : {})}>
       <DialogOverlay>
         <DialogPrimitive.Content
           className={cn(
-            'z-50 mx-auto flex w-full flex-col gap-4 rounded-lg border border-border bg-background p-6 shadow-lg shadow-black/5 sm:max-w-lg',
+            'z-50 mx-auto w-full rounded-lg border border-border bg-background p-6 shadow-lg shadow-black/5 sm:max-w-lg',
             Platform.select({
               web: 'animate-in fade-in-0 zoom-in-95 duration-200 web:max-w-[calc(100%-2rem)]',
             }),
             className
           )}
           {...props}>
-          <>{children}</>
+          <ScrollView
+            style={{ flexGrow: 0, maxHeight: height * 0.75 }}
+            contentContainerStyle={{ gap: 16, paddingTop: 30, flexGrow: 1 }}>
+            {children}
+          </ScrollView>
           <DialogPrimitive.Close
+            accessibilityLabel={t('common.close')}
             className={cn(
-              'absolute top-4 right-4 rounded opacity-70 active:opacity-100',
+              'absolute top-1 right-1 size-12 items-center justify-center rounded opacity-70 active:opacity-100',
               Platform.select({
                 web: 'ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none data-[state=open]:bg-accent',
               })
-            )}
-            hitSlop={16}>
+            )}>
             <Icon
               as={X}
-              className={cn('size-4 shrink-0 text-accent-foreground web:pointer-events-none')}
+              aria-hidden
+              className={cn('size-4 shrink-0 text-foreground web:pointer-events-none')}
             />
-            <Text className="sr-only">Close</Text>
           </DialogPrimitive.Close>
         </DialogPrimitive.Content>
       </DialogOverlay>
@@ -112,7 +126,10 @@ function DialogHeader({ className, ...props }: ViewProps) {
 function DialogFooter({ className, ...props }: ViewProps) {
   return (
     <View
-      className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
+      className={cn(
+        'flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end',
+        className
+      )}
       {...props}
     />
   );
