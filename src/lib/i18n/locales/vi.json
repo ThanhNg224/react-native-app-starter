@@ -9,6 +9,8 @@
     "notFound": "Không tìm thấy trang",
     "goHome": "Về trang chủ",
     "errorTitle": "Đã xảy ra lỗi",
+    "timeoutTitle": "Yêu cầu đã hết thời gian chờ",
+    "networkTitle": "Không thể kết nối",
     "offlineTitle": "Bạn đang ngoại tuyến",
     "offlineMessage": "Không có kết nối. Đang hiển thị dữ liệu đã lưu.",
     "cancel": "Huỷ"
@@ -30,6 +32,7 @@
     "username": "Tên đăng nhập",
     "password": "Mật khẩu",
     "required": "Vui lòng nhập trường này",
+    "sessionExpired": "Phiên đăng nhập đã hết hạn",
     "invalidCredentials": "Tên đăng nhập hoặc mật khẩu không đúng",
     "demoHint": "Dùng thử emilys / emilyspass",
     "welcome": "Chào mừng trở lại",
