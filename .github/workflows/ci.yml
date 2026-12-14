@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
+      - name: Bundle both native targets (no signing)
+        run: npx expo export --platform all --max-workers 2
 
   android-release:
     name: Android Release Build

@@ -1,8 +1,9 @@
+import { toast } from '@/lib/toast';
 import { fireEvent, screen } from '@testing-library/react-native';
 import { usePreferencesStore } from '@/lib/preferences/preferences-store';
 import { renderScreen } from '@/test/render';
 import { FormControlsSection } from '../components/form-controls-section';
-import { DataDisplaySection } from '../components/data-states-section';
+import { DataDisplaySection, StatesSection } from '../components/data-states-section';
 import { UiCatalogScreen } from './ui-catalog-screen';
 
 test('form control rows expose one named control and toggle their checked state', async () => {
@@ -39,4 +40,20 @@ test('the named dark mode control updates the theme preference', async () => {
   await renderScreen(<UiCatalogScreen />);
   await fireEvent.press(screen.getByRole('switch', { name: 'Dark mode' }));
   expect(usePreferencesStore.getState().theme).toBe('dark');
+});
+
+test('the preview demonstrates recovery and repeatable failure without a backend', async () => {
+  await renderScreen(<StatesSection />);
+  expect(screen.getByText('Connection problem')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+  expect(screen.getByText('Recovered')).toBeOnTheScreen();
+  expect(screen.queryByText('Connection problem')).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Simulate network error' }));
+  expect(screen.getByText('Connection problem')).toBeOnTheScreen();
+});
+
+test('gallery card action produces visible-feedback intent', async () => {
+  await renderScreen(<DataDisplaySection />);
+  await fireEvent.press(screen.getByRole('button', { name: 'Action' }));
+  expect(toast.success).toHaveBeenLastCalledWith('Card action activated');
 });

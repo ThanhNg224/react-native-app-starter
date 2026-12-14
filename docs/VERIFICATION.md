@@ -3,7 +3,27 @@
 Verified locally on 2026-10-08 after the UI kit, auth contract, i18n registry and offline work.
 This records observed results, not a claim that every device, backend or dependency is covered.
 
-## Source and template gates
+## UI regression matrix
+
+Run `npm run verify` for the token contrast and mocked flow checks. The GitHub Verify job
+also exports production bundles for both native targets. These gates do not measure actual
+layout, focus, screen-reader announcements or gesture behavior.
+
+Use a clean Android and iOS simulator install (no personal account) for UI acceptance. The
+built-in login flow uses the documented public demo account; use the developer UI catalog for
+deterministic failure/retry checks without the backend. Capture the app SHA, OS, viewport,
+text size, locale, appearance and one screenshot per failed case.
+
+| Scenario                                                                         | Expected outcome                                                                                                                     |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Sign-in on narrow phone (target 320 pt/dp), large text (200%), VI/EN, light/dark | Inputs, errors and footer remain reachable. Username Next focuses Password; Done submits when online.                                |
+| Airplane mode then reconnect                                                     | Sign-in keeps the draft, submits nothing offline and has one network notice. Home retains cached data without spinning indefinitely. |
+| On-demand simulated timeout and expired session                                  | Timeout never says offline; rejected refresh returns to sign-in with an explanation.                                                 |
+| Settings sheet, 200% text, VoiceOver/TalkBack                                    | Scroll to all choices and Cancel, hear one named radio control per row, and return to the initiating setting.                        |
+| Expanded viewport and long email                                                 | Form width stays readable; profile value can be read in full and selected.                                                           |
+| Gallery in both themes and with Reduce Motion                                    | Check field focus, demo actions, retry, dialog open/dismiss and visual toast placement. Accessibility focus returns to the trigger.  |
+
+## Historical source and template gates
 
 | Command / check                                                                                  | Result                                                                                             |
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
