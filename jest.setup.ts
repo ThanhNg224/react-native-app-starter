@@ -13,7 +13,7 @@ queryClient.setDefaultOptions({
   mutations: { ...defaults.mutations, gcTime: Infinity },
 });
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 afterEach(async () => {
   await cleanup();
   server.resetHandlers();
