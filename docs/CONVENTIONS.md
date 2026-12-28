@@ -64,7 +64,7 @@
 ## 6. Testing Principles
 
 - Focus on user behavior over implementation details.
-- Mock external network requests with **MSW** (`msw/node`).
+- Mock external network requests with **MSW** and the `@msw/react-native` adapter in Jest. Unhandled requests fail the test.
 - Test routed screens with `renderRouter` from `expo-router/testing-library`.
 - Tests use the shared QueryClient; `jest.setup.ts` disables cache GC timers and clears the cache after unmounting each render.
 - Isolated screens render through `renderScreen` (safe area + `AppProviders`). Toasts are mocked;
