@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@msw/react-native": "0.1.1",
     "@react-native/jest-preset": "^0.86.3",
     "@testing-library/react-native": "^14.1.0",
     "@types/jest": "^30.0.0",
@@ -62,7 +63,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "jest": "~30.5.2",
     "jest-expo": "~57.0.5",
-    "msw": "^2.15.0",
+    "msw": "3.0.13",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "test-renderer": "^1.3.3",

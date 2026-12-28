@@ -13,14 +13,17 @@ queryClient.setDefaultOptions({
   mutations: { ...defaults.mutations, gcTime: Infinity },
 });
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => {
+  server.configure({ onUnhandledFrame: 'error' });
+  return server.enable();
+});
 afterEach(async () => {
   await cleanup();
   server.resetHandlers();
   queryClient.clear();
   jest.restoreAllMocks();
 });
-afterAll(() => server.close());
+afterAll(() => server.disable());
 
 jest.mock('react-native-mmkv', () => {
   // Use MMKV v4's own in-memory mock without importing the native Nitro factory.
