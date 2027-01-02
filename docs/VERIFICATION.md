@@ -43,6 +43,13 @@ preferences and language, and sign-out confirmation. Catalog tests check named c
 focusable control per row, and checked-state changes. The initializer regression registers a third
 locale and verifies key parity after removing samples.
 
+## Android APK alignment
+
+The Android Release Build job checks the generated arm64 APK's ZIP alignment with
+`zipalign -c -P 16 4` and the ELF LOAD segment alignment of every bundled arm64
+shared library. See the [Android 16 KB compatibility guide](https://developer.android.com/guide/practices/page-sizes).
+This static check does not prove runtime behavior on a 16 KB device or alignment of an AAB.
+
 ## Android device
 
 Samsung SM-N770F (Android 13, arm64), Debug build with Metro, then Release APK
