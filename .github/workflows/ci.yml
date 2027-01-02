@@ -52,6 +52,58 @@ jobs:
       - run: npm ci
       - run: npx expo prebuild --platform android --no-install
       - run: cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+      - name: Verify 16 KB Android APK alignment
+        shell: bash
+        run: |
+          shopt -s nullglob
+          apks=(android/app/build/outputs/apk/release/*.apk)
+          if (( ${#apks[@]} != 1 )); then
+            echo "Expected one release APK, got ${#apks[@]}" >&2
+            exit 1
+          fi
+          apk="${apks[0]}"
+          zipalign=$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -type f -name zipalign | sort -V | tail -n 1)
+          if [[ ! -x "$zipalign" ]]; then
+            echo "Android SDK zipalign not found" >&2
+            exit 1
+          fi
+          failed=0
+          if "$zipalign" -c -P 16 4 "$apk"; then
+            echo "APK ZIP alignment: PASS"
+          else
+            "$zipalign" -c -P 16 -v 4 "$apk" || true
+            failed=1
+          fi
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          unzip -q "$apk" 'lib/arm64-v8a/*.so' -d "$tmp"
+          libs=("$tmp"/lib/arm64-v8a/*.so)
+          if (( ${#libs[@]} == 0 )); then
+            echo "No arm64 shared libraries found" >&2
+            exit 1
+          fi
+          for lib in "${libs[@]}"; do
+            headers=$(readelf -lW "$lib")
+            alignments=$(awk '$1 == "LOAD" {print $NF}' <<< "$headers")
+            if [[ -z "$alignments" ]]; then
+              echo "No ELF LOAD segments: $(basename "$lib")" >&2
+              exit 1
+            fi
+            aligned=1
+            while IFS= read -r alignment; do
+              if (( alignment < 0x4000 )); then
+                aligned=0
+              fi
+            done <<< "$alignments"
+            if (( aligned )); then
+              echo "ELF 16 KB PASS: $(basename "$lib")"
+            else
+              echo "ELF 16 KB FAIL: $(basename "$lib")" >&2
+              failed=1
+            fi
+          done
+          echo "Checked ${#libs[@]} arm64 shared libraries"
+          exit "$failed"
 
   ios-sim:
     name: iOS Simulator Debug
